@@ -191,11 +191,39 @@
     homeRow.nextElementSibling.remove();
     homeRow.remove();
     var items = landing.querySelectorAll("[data-cmd]");
-    var focusInput = function () {
-        (landing.isConnected ? items[0] : input).focus({ preventScroll: true });
+
+    // mobile (no monitor frame): no menu, print every section at once like a long scrollback, with the
+    // landing's header on top as a banner. Same breakpoint as the frame in style.css; follows resize/rotate.
+    var mq = matchMedia("(max-width: 779px)");
+    var mobile = false;
+    var onMenu = function () {
+        return !mobile && landing.isConnected;
     };
+    var focusInput = function () {
+        (onMenu() ? items[0] : input).focus({ preventScroll: true });
+    };
+    function home() {
+        out.innerHTML = "";
+        if (mobile) {
+            out.appendChild(landing);
+            var h = hist.length;
+            ["whoami", "skills", "games", "experience", "contact"].forEach(run);
+            hist.length = hi = h; // the auto-printed sections aren't typed history
+            scrollTo(0, 0);
+        } else {
+            out.before(landing);
+            scroll.scrollTop = 0;
+            landing.scrollIntoView({ block: "nearest" });
+            focusInput();
+        }
+    }
+    function setMode() {
+        mobile = mq.matches;
+        landing.classList.toggle("banner", mobile);
+        home();
+    }
     function start(cmd) {
-        if (!landing.isConnected) return;
+        if (!onMenu()) return;
         landing.remove();
         if (cmd) run(cmd);
         if (fine) focusInput();
@@ -209,16 +237,11 @@
         var c = raw.trim().toLowerCase();
         if (c) hist.push(raw.trim());
         hi = hist.length;
-        if (c === "clear" || c === "home" || c === "menu") {
+        if (c === "clear") {
             out.innerHTML = "";
-            if (c !== "clear") {
-                out.before(landing); // back to the main menu
-                scroll.scrollTop = 0;
-                landing.scrollIntoView({ block: "nearest" });
-                focusInput();
-            }
             return;
         }
+        if (c === "home" || c === "menu") return home();
         var entry = document.createElement("section");
         entry.className = "block";
         var line = document.createElement("div");
@@ -295,7 +318,7 @@
     // typing anywhere goes to the prompt; on the landing, arrows move through the menu
     document.addEventListener("keydown", function (e) {
         if (!overlay.hidden || document.activeElement === input) return;
-        if (landing.isConnected) {
+        if (onMenu()) {
             var i = [].indexOf.call(items, document.activeElement);
             if (e.key === "ArrowDown" || e.key === "ArrowUp") {
                 e.preventDefault();
@@ -314,6 +337,8 @@
             focusInput();
         }
     });
+    mq.addEventListener("change", setMode);
+    setMode();
     if (fine) focusInput();
     /* boot sequence */
     (function () {

@@ -573,6 +573,13 @@ h1.name {
     outline: none;
 }
 
+.landing.banner {
+    min-height: 0;
+}
+.banner .menu,
+.banner .hint {
+    display: none;
+}
 @media (pointer: coarse) {
     .landing .hint {
         display: none;
