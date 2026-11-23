@@ -42,31 +42,29 @@
     });
     if (get("nugil-crt") === "0") setCrt(false);
 
-    /* copy buttons */
-    document.querySelectorAll(".copy").forEach(function (btn) {
-        var el = document.getElementById(btn.dataset.target);
+    /* copy buttons (contact can be printed many times, so find the value next to the button) */
+    function copy(btn) {
+        var el = btn.parentNode.querySelector(".v");
         var msg = btn.parentNode.querySelector(".msg");
-        btn.addEventListener("click", function () {
-            var select = function () {
-                var r = document.createRange();
-                r.selectNodeContents(el);
-                var s = getSelection();
-                s.removeAllRanges();
-                s.addRange(r);
-                msg.textContent = "SELECTED. PRESS CTRL+C";
-            };
-            try {
-                navigator.clipboard.writeText(el.textContent.trim()).then(function () {
-                    msg.textContent = "COPIED OK";
-                    setTimeout(function () {
-                        msg.textContent = "";
-                    }, 1600);
-                }, select);
-            } catch (e) {
-                select();
-            }
-        });
-    });
+        var select = function () {
+            var r = document.createRange();
+            r.selectNodeContents(el);
+            var s = getSelection();
+            s.removeAllRanges();
+            s.addRange(r);
+            msg.textContent = "SELECTED. PRESS CTRL+C";
+        };
+        try {
+            navigator.clipboard.writeText(el.textContent.trim()).then(function () {
+                msg.textContent = "COPIED OK";
+                setTimeout(function () {
+                    msg.textContent = "";
+                }, 1600);
+            }, select);
+        } catch (e) {
+            select();
+        }
+    }
 
     /* game NFO popup */
     var NFO = {
@@ -167,11 +165,6 @@
         overlay.hidden = true;
         if (opener) opener.focus();
     }
-    document.querySelectorAll(".game").forEach(function (card) {
-        card.addEventListener("click", function () {
-            open(card);
-        });
-    });
     no.addEventListener("click", close);
     go.addEventListener("click", function () {
         setTimeout(close, 50);
@@ -179,6 +172,149 @@
     overlay.addEventListener("click", function (e) {
         if (e.target === overlay) close();
     });
+
+    /* terminal: type a command (or click one from `help`), output comes from <template id="t-NAME"> */
+    var scroll = document.getElementById("scroll");
+    var out = document.getElementById("out");
+    var form = document.getElementById("prompt");
+    var input = document.getElementById("cmdline");
+    var CMDS = ["help", "whoami", "skills", "games", "experience", "contact", "home", "menu", "clear"];
+    var hist = [],
+        hi = 0;
+    var fine = window.matchMedia && matchMedia("(pointer: fine)").matches; // don't pop the phone keyboard uninvited
+    // first visit shows a TUI landing; it goes away on the first command or keystroke
+    var landing = document.getElementById("landing");
+    landing
+        .querySelector(".menu")
+        .appendChild(document.querySelector("#t-help").content.querySelector(".help").cloneNode(true));
+    var homeRow = landing.querySelector('[data-cmd="home"]').parentNode; // already on the menu, drop `home`
+    homeRow.nextElementSibling.remove();
+    homeRow.remove();
+    var items = landing.querySelectorAll("[data-cmd]");
+    var focusInput = function () {
+        (landing.isConnected ? items[0] : input).focus({ preventScroll: true });
+    };
+    function start(cmd) {
+        if (!landing.isConnected) return;
+        landing.remove();
+        if (cmd) run(cmd);
+        if (fine) focusInput();
+    }
+    landing.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-cmd]");
+        if (b) start(b.dataset.cmd);
+    });
+
+    function run(raw) {
+        var c = raw.trim().toLowerCase();
+        if (c) hist.push(raw.trim());
+        hi = hist.length;
+        if (c === "clear" || c === "home" || c === "menu") {
+            out.innerHTML = "";
+            if (c !== "clear") {
+                out.before(landing); // back to the main menu
+                scroll.scrollTop = 0;
+                landing.scrollIntoView({ block: "nearest" });
+                focusInput();
+            }
+            return;
+        }
+        var entry = document.createElement("section");
+        entry.className = "block";
+        var line = document.createElement("div");
+        line.className = "cmd";
+        line.innerHTML = '<span class="p">nugil@pens:~$</span> ';
+        line.appendChild(document.createTextNode(raw));
+        entry.appendChild(line);
+        var t = CMDS.indexOf(c) > -1 && document.getElementById("t-" + c);
+        if (t) entry.appendChild(t.content.cloneNode(true));
+        else if (c) {
+            var err = document.createElement("p");
+            err.textContent = c.split(/\s/)[0] + ": command not found. Type 'help' to see commands.";
+            entry.appendChild(err);
+        }
+        out.appendChild(entry);
+        // put the new command at the top of the screen (clamps to bottom for short output).
+        // desktop: the tube scrolls itself; mobile: the page scrolls
+        if (getComputedStyle(scroll).overflowY === "auto")
+            scroll.scrollTop += entry.getBoundingClientRect().top - scroll.getBoundingClientRect().top - 16;
+        else entry.scrollIntoView();
+    }
+
+    // grey autocomplete preview behind the input: [typed text, invisible][rest of the suggestion]
+    var ghost = document.getElementById("ghost");
+    function suggest() {
+        var v = input.value;
+        var m =
+            v &&
+            CMDS.filter(function (c) {
+                return c.indexOf(v.toLowerCase()) === 0 && c !== v.toLowerCase();
+            })[0];
+        ghost.firstChild.textContent = m ? v : "";
+        ghost.lastChild.textContent = m ? m.slice(v.length) : "";
+        return m;
+    }
+    input.addEventListener("input", suggest);
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        run(input.value);
+        input.value = "";
+        suggest();
+    });
+    input.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+            e.preventDefault();
+            hi = Math.max(0, Math.min(hist.length, hi + (e.key === "ArrowUp" ? -1 : 1)));
+            input.value = hist[hi] || "";
+            suggest();
+        } else if (e.key === "Tab" || (e.key === "ArrowRight" && input.selectionStart === input.value.length)) {
+            var m = suggest(); // empty prompt: Tab still moves focus as usual
+            if (m) {
+                e.preventDefault();
+                input.value = m;
+                suggest();
+            }
+        } else if (e.key === "l" && e.ctrlKey) {
+            e.preventDefault();
+            run("clear");
+        }
+    });
+    out.addEventListener("click", function (e) {
+        var b;
+        if ((b = e.target.closest("[data-cmd]"))) {
+            run(b.dataset.cmd);
+            if (fine) focusInput();
+        } else if ((b = e.target.closest(".game"))) open(b);
+        else if ((b = e.target.closest(".copy"))) copy(b);
+    });
+    // clicking empty screen focuses the prompt, unless the visitor is selecting text
+    scroll.addEventListener("click", function (e) {
+        if (!e.target.closest("a, button, input") && !String(getSelection())) focusInput();
+    });
+    // typing anywhere goes to the prompt; on the landing, arrows move through the menu
+    document.addEventListener("keydown", function (e) {
+        if (!overlay.hidden || document.activeElement === input) return;
+        if (landing.isConnected) {
+            var i = [].indexOf.call(items, document.activeElement);
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                e.preventDefault();
+                var d = e.key === "ArrowUp" ? -1 : 1;
+                items[i < 0 ? 0 : (i + d + items.length) % items.length].focus();
+                return;
+            }
+            if (e.key === "Enter" && i < 0) {
+                e.preventDefault();
+                start("help");
+                return;
+            }
+        }
+        if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            start();
+            focusInput();
+        }
+    });
+    if (fine) focusInput();
     /* boot sequence */
     (function () {
         var el = document.getElementById("bootseq");
@@ -191,7 +327,7 @@
         var out = document.getElementById("bootlines");
         var ph = root.getAttribute("data-phosphor");
         var tube = ph === "amber" ? "P3 AMBER" : ph === "white" ? "P4 WHITE" : "P1 GREEN";
-        var n = document.querySelectorAll(".game").length;
+        var n = document.getElementById("t-games").content.querySelectorAll(".game").length;
         var bt = [],
             ended = false;
         var at = function (ms, fn) {
@@ -210,6 +346,7 @@
             bt.forEach(clearTimeout);
             document.removeEventListener("keydown", skipKey, true);
             el.classList.add("done");
+            if (fine) focusInput();
             var gone = false;
             var kill = function () {
                 if (gone) return;
@@ -222,6 +359,8 @@
         }
         function skipKey(e) {
             if (e.key === "Tab") return;
+            e.preventDefault(); // the skip key shouldn't reach the landing or the prompt
+            e.stopPropagation();
             finish();
         }
         el.addEventListener("click", finish);

@@ -35,216 +35,31 @@
                 <div class="bezel">
                     <div class="screen scan">
                         <div class="roll" aria-hidden="true"></div>
-                        <div class="scroll" id="scroll" tabindex="0" aria-label="Portfolio screen">
+                        <div class="scroll" id="scroll" tabindex="-1" aria-label="Portfolio terminal">
                             <main class="content glow">
-                                <section class="block" aria-label="Intro">
-                                    <div class="cmd"><span class="p">nugil@pens:~$</span> whoami</div>
-                                    <h1 class="name">HNWNUGIL</h1>
-                                    <p class="sub">
-                                        Hilmi Nugraha Wirasaputra <span class="dim">// game programmer</span>
-                                    </p>
-                                    <dl class="kv">
-                                        <dt>CAMPUS</dt>
-                                        <dd>Politeknik Elektronika Negeri Surabaya</dd>
-                                        <dt>MAJOR</dt>
-                                        <dd>Game Technology</dd>
-                                        <dt>OS</dt>
-                                        <dd>CachyOS</dd>
-                                        <dt>INTERESTS</dt>
-                                        <dd>programming, game mechanics, Linux, game network</dd>
-                                    </dl>
+                                <section class="landing" id="landing" aria-label="Start">
+                                    <fieldset class="panel">
+                                        <legend>NUGIL-220 · PORTFOLIO.SYS</legend>
+                                        <h1 class="name">HNWNUGIL</h1>
+                                        <p class="tag">Hilmi Nugraha's Portfolio</p>
+                                        <p class="dim">game programmer · Game Technology @ PENS</p>
+                                        <div class="menu"><!-- filled from t-help --></div>
+                                        <p class="dim hint">↑↓ select · ENTER open · or just start typing</p>
+                                    </fieldset>
                                 </section>
-
-                                <section class="block" aria-label="About me">
-                                    <div class="cmd"><span class="p">nugil@pens:~$</span> cat ABOUT.TXT</div>
-                                    <p class="about">
-                                        I'm a Game Technology student at Politeknik Elektronika Negeri Surabaya (PENS) specializing in Game Programming, with a strong focus on game mechanics and currently deepening skills in game networking and multiplayer in Unity and Unreal Engine. Experienced in designing gameplay mechanics and implementing them in-engine, as well as leading teams in both game projects and student organizations.
-                                    </p>
-                                </section>
-
-                                <section class="block" aria-label="Proficient at">
-                                    <div class="cmd"><span class="p">nugil@pens:~$</span> tree SKILLS/</div>
-                                    <pre class="tree">SKILLS/
-├── <span class="d">ENGINES/</span>
-│   ├── Unity
-│   └── Unreal Engine
-├── <span class="d">LANGUAGES/</span>
-│   ├── C++
-│   ├── C#
-│   └── Java
-├── <span class="d">WEB/</span>
-│   ├── HTML
-│   └── CSS
-└── <span class="d">DESIGN/</span>
-    └── Figma</pre>
-                                </section>
-
-                                <section class="block" id="games" aria-label="Games">
-                                    <div class="cmd">
-                                        <span class="p">nugil@pens:~$</span> ls GAMES/
-                                        <span class="dim"># select a game to read its .NFO</span>
-                                    </div>
-                                    <div class="games">
-                                        <button class="game" type="button" data-id="maduras">
-                                            <div class="bar"><span>THE_MADURAS.EXE</span><span>WEB</span></div>
-                                            <div class="art">
-                                                <img src="assets/games/the-maduras.jpg" alt="The Maduras cover" />
-                                            </div>
-                                            <div class="info">
-                                                <p>Night shift at a 24-hour warung. Serve or refuse, and every sale has consequences.</p>
-                                                <span class="tags">[JAM: GAMEJAM+ 26/27] [UNITY] [WEB]</span>
-                                            </div>
-                                        </button>
-                                        <button class="game" type="button" data-id="uphill">
-                                            <div class="bar"><span>UPHILL_DELIVERY.EXE</span><span>895M</span></div>
-                                            <div class="art">
-                                                <img
-                                                    src="assets/games/uphill-delivery.jpg"
-                                                    alt="Uphill Delivery cover"
-                                                />
-                                            </div>
-                                            <div class="info">
-                                                <p>Wobble. Struggle. Deliver.</p>
-                                                <span class="tags">[WPGG 3-4] [UNREAL] [WIN]</span>
-                                            </div>
-                                        </button>
-                                        <button class="game" type="button" data-id="onpoint">
-                                            <div class="bar"><span>ON_POINT.EXE</span><span>123M</span></div>
-                                            <div class="art">
-                                                <img src="assets/games/on-point.jpg" alt="On Point cover" />
-                                            </div>
-                                            <div class="info">
-                                                <p>
-                                                    A precision simulation about aiming perfectly. Silly premise,
-                                                    serious controls.
-                                                </p>
-                                                <span class="tags">[JAM: GARENA GAME JAM 2026] [UNITY] [WIN]</span>
-                                            </div>
-                                        </button>
-                                        <button class="game" type="button" data-id="djamoe">
-                                            <div class="bar"><span>DJAMOE.EXE</span><span>35M</span></div>
-                                            <div class="art">
-                                                <img src="assets/games/d-jamoe.jpg" alt="D'JAMOE cover" />
-                                            </div>
-                                            <div class="info">
-                                                <p>Take orders and make herbal drinks for the village.</p>
-                                                <span class="tags">[WPG 2] [UNITY] [WIN]</span>
-                                            </div>
-                                        </button>
-                                        <button class="game" type="button" data-id="whac">
-                                            <div class="bar"><span>WHAC_ALIEN.EXE</span><span>38M</span></div>
-                                            <div class="art">
-                                                <img src="assets/games/whac-a-lien.jpg" alt="Whac (A)lien cover" />
-                                            </div>
-                                            <div class="info">
-                                                <p>
-                                                    Whack-a-mole with a twist: hit the bombs, dodge the aliens, with
-                                                    inverted mouse controls, all in under a minute.
-                                                </p>
-                                                <span class="tags">[JAM: GT INTERNAL S13] [UNITY] [WIN]</span>
-                                            </div>
-                                        </button>
-                                        <!-- ===== NEW GAME CARD: fill this in =====
-                 1. Change the file name and the right-hand label in .bar
-                 2. Put your cover inside .art:  <img src="assets/games/your-cover.jpg" alt="Game cover">
-                 3. Write a short description in <p> and tags in .tags
-                 4. Fill the popup text in the script below, under  newgame: { ... }
-            -->
-                                    </div>
-                                </section>
-
-                                <section class="block" aria-label="Organizational experience">
-                                    <div class="cmd">
-                                        <span class="p">nugil@pens:~$</span> git log --oneline EXPERIENCE
-                                    </div>
-                                    <ol class="log">
-                                        <li>
-                                            <span class="h">a3f9c21</span><span class="y">2026</span
-                                            ><span class="m"> Game Technology Representative @ IGDX 2026</span>
-                                        </li>
-                                        <li>
-                                            <span class="h">7e1b04d</span><span class="y">2026</span
-                                            ><span class="m"
-                                                >Senior Staff, International Affairs @ BSO Game Technology</span
-                                            >
-                                        </li>
-                                        <li>
-                                            <span class="h">c58d2ae</span><span class="y">2025-2026</span
-                                            ><span class="m">Head of Media Division @ PESMA Thaybah</span>
-                                        </li>
-                                        <li>
-                                            <span class="h">19ab6f0</span><span class="y">2025-2026</span
-                                            ><span class="m"
-                                                >Junior Staff, International Affairs @ BSO Game Technology</span
-                                            >
-                                        </li>
-                                    </ol>
-                                </section>
-
-                                <section class="block" id="contact" aria-label="Contact">
-                                    <div class="cmd"><span class="p">nugil@pens:~$</span> ./CONTACT.SH</div>
-                                    <div class="contact">
-                                        <div class="crow">
-                                            <span class="k">EMAIL</span
-                                            ><span class="val"
-                                                ><span class="v" id="email">hilmi.nugraha@outlook.com</span>
-                                                <button
-                                                    class="tbtn copy"
-                                                    type="button"
-                                                    data-target="email"
-                                                    id="copy-email"
-                                                >
-                                                    [COPY]
-                                                </button>
-                                                <span class="msg" aria-live="polite"></span
-                                            ></span>
-                                        </div>
-                                        <div class="crow">
-                                            <span class="k">WHATSAPP</span
-                                            ><span class="val"
-                                                ><span class="v" id="wa">+62 819-9902-2850</span>
-                                                <button class="tbtn copy" type="button" data-target="wa" id="copy-wa">
-                                                    [COPY]
-                                                </button>
-                                                <a href="https://wa.me/6281999022850" target="_blank" rel="noopener"
-                                                    >[CHAT]</a
-                                                >
-                                                <span class="msg" aria-live="polite"></span
-                                            ></span>
-                                        </div>
-                                        <div class="crow">
-                                            <span class="k">GITHUB</span
-                                            ><span class="val"
-                                                ><a href="https://github.com/hnwnugil" target="_blank" rel="noopener"
-                                                    >github.com/hnwnugil</a
-                                                ></span
-                                            >
-                                        </div>
-                                        <div class="crow">
-                                            <span class="k">INSTAGRAM</span
-                                            ><span class="val"
-                                                ><a
-                                                    href="https://www.instagram.com/hnwnugil/"
-                                                    target="_blank"
-                                                    rel="noopener"
-                                                    >@hnwnugil</a
-                                                ></span
-                                            >
-                                        </div>
-                                        <div class="crow">
-                                            <span class="k">ITCH.IO</span
-                                            ><span class="val"
-                                                ><a href="https://nugil.itch.io/" target="_blank" rel="noopener"
-                                                    >nugil.itch.io</a
-                                                ></span
-                                            >
-                                        </div>
-                                    </div>
-                                </section>
-
-                                <div class="cmd">
-                                    <span class="p">nugil@pens:~$</span> <span class="cursor" aria-hidden="true"></span>
-                                </div>
+                                <div class="out" id="out" role="log"></div>
+                                <form class="cmd prompt" id="prompt" autocomplete="off">
+                                    <label class="p" for="cmdline">nugil@pens:~$</label>
+                                    <span class="ghost" id="ghost" aria-hidden="true"><span></span><span></span></span>
+                                    <input
+                                        id="cmdline"
+                                        type="text"
+                                        autocapitalize="off"
+                                        spellcheck="false"
+                                        enterkeyhint="go"
+                                        aria-label="Type a command"
+                                    />
+                                </form>
                             </main>
                         </div>
                         <div class="bootseq glow" id="bootseq" aria-hidden="true">
@@ -296,6 +111,187 @@
                 </div>
             </div>
         </div>
+
+        <!-- command outputs: each <template id="t-NAME"> is what `NAME` prints -->
+        <template id="t-help">
+            <p class="dim">AVAILABLE COMMANDS <span># type one, or click it</span></p>
+            <dl class="kv help">
+                <dt><button class="tbtn run" type="button" data-cmd="whoami">whoami</button></dt>
+                <dd>who I am, campus, about me</dd>
+                <dt><button class="tbtn run" type="button" data-cmd="skills">skills</button></dt>
+                <dd>engines, languages and tools</dd>
+                <dt><button class="tbtn run" type="button" data-cmd="games">games</button></dt>
+                <dd>games I've worked on</dd>
+                <dt><button class="tbtn run" type="button" data-cmd="experience">experience</button></dt>
+                <dd>organizational experience</dd>
+                <dt><button class="tbtn run" type="button" data-cmd="contact">contact</button></dt>
+                <dd>email, socials, itch.io</dd>
+                <dt><button class="tbtn run" type="button" data-cmd="home">home</button></dt>
+                <dd>back to the main menu (or: menu)</dd>
+            </dl>
+            <p class="dim">also: help, clear · ↑/↓ history · TAB/→ autocomplete</p>
+        </template>
+        <template id="t-whoami">
+            <p class="sub">Hilmi Nugraha Wirasaputra <span class="dim">// game programmer</span></p>
+            <dl class="kv">
+                <dt>CAMPUS</dt>
+                <dd>Politeknik Elektronika Negeri Surabaya</dd>
+                <dt>MAJOR</dt>
+                <dd>Game Technology</dd>
+                <dt>OS</dt>
+                <dd>CachyOS</dd>
+                <dt>INTERESTS</dt>
+                <dd>programming, game mechanics, Linux, game network</dd>
+            </dl>
+
+            <p class="about">
+                I'm a Game Technology student at Politeknik Elektronika Negeri Surabaya (PENS) specializing in Game
+                Programming, with a strong focus on game mechanics and currently deepening skills in game networking and
+                multiplayer in Unity and Unreal Engine. Experienced in designing gameplay mechanics and implementing
+                them in-engine, as well as leading teams in both game projects and student organizations.
+            </p>
+        </template>
+        <template id="t-skills">
+            <pre class="tree">SKILLS/
+├── <span class="d">ENGINES/</span>
+│   ├── Unity
+│   └── Unreal Engine
+├── <span class="d">LANGUAGES/</span>
+│   ├── C++
+│   ├── C#
+│   └── Java
+├── <span class="d">WEB/</span>
+│   ├── HTML
+│   └── CSS
+└── <span class="d">DESIGN/</span>
+    └── Figma</pre>
+        </template>
+        <template id="t-games">
+            <p class="dim"># select a game to read its .NFO</p>
+            <div class="games">
+                <button class="game" type="button" data-id="maduras">
+                    <div class="bar"><span>THE_MADURAS.EXE</span><span>WEB</span></div>
+                    <div class="art">
+                        <img src="assets/games/the-maduras.jpg" alt="The Maduras cover" />
+                    </div>
+                    <div class="info">
+                        <p>Night shift at a 24-hour warung. Serve or refuse, and every sale has consequences.</p>
+                        <span class="tags">[JAM: GAMEJAM+ 26/27] [UNITY] [WEB]</span>
+                    </div>
+                </button>
+                <button class="game" type="button" data-id="uphill">
+                    <div class="bar"><span>UPHILL_DELIVERY.EXE</span><span>895M</span></div>
+                    <div class="art">
+                        <img src="assets/games/uphill-delivery.jpg" alt="Uphill Delivery cover" />
+                    </div>
+                    <div class="info">
+                        <p>Wobble. Struggle. Deliver.</p>
+                        <span class="tags">[WPGG 3-4] [UNREAL] [WIN]</span>
+                    </div>
+                </button>
+                <button class="game" type="button" data-id="onpoint">
+                    <div class="bar"><span>ON_POINT.EXE</span><span>123M</span></div>
+                    <div class="art">
+                        <img src="assets/games/on-point.jpg" alt="On Point cover" />
+                    </div>
+                    <div class="info">
+                        <p>A precision simulation about aiming perfectly. Silly premise, serious controls.</p>
+                        <span class="tags">[JAM: GARENA GAME JAM 2026] [UNITY] [WIN]</span>
+                    </div>
+                </button>
+                <button class="game" type="button" data-id="djamoe">
+                    <div class="bar"><span>DJAMOE.EXE</span><span>35M</span></div>
+                    <div class="art">
+                        <img src="assets/games/d-jamoe.jpg" alt="D'JAMOE cover" />
+                    </div>
+                    <div class="info">
+                        <p>Take orders and make herbal drinks for the village.</p>
+                        <span class="tags">[WPG 2] [UNITY] [WIN]</span>
+                    </div>
+                </button>
+                <button class="game" type="button" data-id="whac">
+                    <div class="bar"><span>WHAC_ALIEN.EXE</span><span>38M</span></div>
+                    <div class="art">
+                        <img src="assets/games/whac-a-lien.jpg" alt="Whac (A)lien cover" />
+                    </div>
+                    <div class="info">
+                        <p>
+                            Whack-a-mole with a twist: hit the bombs, dodge the aliens, with inverted mouse controls,
+                            all in under a minute.
+                        </p>
+                        <span class="tags">[JAM: GT INTERNAL S13] [UNITY] [WIN]</span>
+                    </div>
+                </button>
+                <!-- ===== NEW GAME CARD: fill this in =====
+                 1. Change the file name and the right-hand label in .bar
+                 2. Put your cover inside .art:  <img src="assets/games/your-cover.jpg" alt="Game cover">
+                 3. Write a short description in <p> and tags in .tags
+                 4. Fill the popup text in the script below, under  newgame: { ... }
+            --></div>
+        </template>
+        <template id="t-experience">
+            <ol class="log">
+                <li>
+                    <span class="h">a3f9c21</span><span class="y">2026</span
+                    ><span class="m"> Game Technology Representative @ IGDX 2026</span>
+                </li>
+                <li>
+                    <span class="h">7e1b04d</span><span class="y">2026</span
+                    ><span class="m">Senior Staff, International Affairs @ BSO Game Technology</span>
+                </li>
+                <li>
+                    <span class="h">c58d2ae</span><span class="y">2025-2026</span
+                    ><span class="m">Head of Media Division @ PESMA Thaybah</span>
+                </li>
+                <li>
+                    <span class="h">19ab6f0</span><span class="y">2025-2026</span
+                    ><span class="m">Junior Staff, International Affairs @ BSO Game Technology</span>
+                </li>
+            </ol>
+        </template>
+        <template id="t-contact">
+            <div class="contact">
+                <div class="crow">
+                    <span class="k">EMAIL</span
+                    ><span class="val"
+                        ><span class="v">hilmi.nugraha@outlook.com</span>
+                        <button class="tbtn copy" type="button">[COPY]</button>
+                        <span class="msg" aria-live="polite"></span
+                    ></span>
+                </div>
+                <div class="crow">
+                    <span class="k">WHATSAPP</span
+                    ><span class="val"
+                        ><span class="v">+62 819-9902-2850</span>
+                        <button class="tbtn copy" type="button">[COPY]</button>
+                        <a href="https://wa.me/6281999022850" target="_blank" rel="noopener">[CHAT]</a>
+                        <span class="msg" aria-live="polite"></span
+                    ></span>
+                </div>
+                <div class="crow">
+                    <span class="k">GITHUB</span
+                    ><span class="val"
+                        ><a href="https://github.com/hnwnugil" target="_blank" rel="noopener"
+                            >github.com/hnwnugil</a
+                        ></span
+                    >
+                </div>
+                <div class="crow">
+                    <span class="k">INSTAGRAM</span
+                    ><span class="val"
+                        ><a href="https://www.instagram.com/hnwnugil/" target="_blank" rel="noopener"
+                            >@hnwnugil</a
+                        ></span
+                    >
+                </div>
+                <div class="crow">
+                    <span class="k">ITCH.IO</span
+                    ><span class="val"
+                        ><a href="https://nugil.itch.io/" target="_blank" rel="noopener">nugil.itch.io</a></span
+                    >
+                </div>
+            </div>
+        </template>
 
         <script src="script.js"></script>
     </body>

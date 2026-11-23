@@ -519,19 +519,129 @@ h1.name {
     margin-left: 6px;
 }
 
-.cursor {
-    display: inline-block;
-    width: 0.55em;
-    height: 1em;
-    background: var(--ph);
-    vertical-align: -2px;
-    box-shadow: 0 0 8px var(--ph-glow);
-    animation: blink 1s steps(1) infinite;
+/* landing (first visit) */
+.screen .content {
+    min-height: 100%;
 }
-@keyframes blink {
-    50% {
-        opacity: 0;
+.landing {
+    flex: 1;
+    min-height: 70svh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+}
+.landing ~ .prompt,
+.out:empty {
+    display: none;
+}
+.panel {
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0.6em 3ch 1em;
+    border: 4px double var(--ph);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+.panel legend {
+    margin-inline: auto;
+    padding: 0 1ch;
+    color: var(--ph-dim);
+}
+.panel p {
+    margin: 0;
+}
+.landing .name {
+    font-size: clamp(64px, 17vw, 140px);
+}
+.landing .tag {
+    font-size: 1.4em;
+}
+.landing .help {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0.8em auto;
+    text-align: left;
+}
+.landing .help .tbtn:focus {
+    background: var(--ph);
+    color: var(--glass);
+    text-shadow: none;
+    text-decoration: none;
+    outline: none;
+}
+
+@media (pointer: coarse) {
+    .landing .hint {
+        display: none;
     }
+}
+@media (max-width: 560px) {
+    .panel {
+        padding: 0.4em 1.5ch 0.8em;
+    }
+    .landing .help {
+        grid-template-columns: auto;
+        row-gap: 6px;
+    }
+    .landing .help dd {
+        display: none;
+    }
+}
+
+/* terminal prompt */
+.out {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+.out p {
+    margin: 0;
+}
+.prompt {
+    display: flex;
+    gap: 1ch;
+    align-items: baseline;
+}
+.prompt {
+    position: relative;
+}
+.ghost {
+    position: absolute;
+    top: 0;
+    left: calc(13ch + 1ch); /* "nugil@pens:~$" + the gap, same as where the input starts */
+    pointer-events: none;
+    white-space: pre;
+    color: #8a8a8a;
+    text-shadow: none;
+}
+.ghost span:first-child {
+    visibility: hidden;
+}
+.prompt input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    color: inherit;
+    text-shadow: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    outline: none;
+    caret-color: var(--ph);
+    caret-shape: block;
+}
+.help dt .tbtn {
+    margin: 0;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.help dt .tbtn:hover,
+.help dt .tbtn:focus-visible {
+    text-decoration: none;
 }
 
 .copyright {
@@ -686,6 +796,12 @@ h1.name {
     }
     h1.name {
         font-size: clamp(64px, 9cqi, 150px);
+    }
+    .landing {
+        min-height: 0;
+    }
+    .landing .name {
+        font-size: clamp(80px, 15cqi, 240px);
     }
     .about {
         max-width: none;
@@ -938,7 +1054,6 @@ h1.name {
     }
     .roll,
     .screen .content,
-    .cursor,
     .dialog {
         animation: none !important;
     }
