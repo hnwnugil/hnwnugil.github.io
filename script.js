@@ -68,6 +68,14 @@
 
     /* game NFO popup */
     var NFO = {
+        crumbs: {
+            file: "LITTLE_CRUMBS.NFO",
+            title: "LITTLE CRUMBS",
+            meta: "Gimersia Inspire 2026 · strategy / puzzle · Windows · prototype",
+            desc: "You are the Guide Ant, leading a line of ants that follow your path. Click to send them to carry food, build living bridges, break barriers, or fight caterpillars and ladybugs. Every crumb brought home hatches new ants, but ants in a bridge can't carry and eaten ants never return. No timer, no score.",
+            role: "Game programmer.",
+            url: "https://nugil.itch.io/little-crumbs",
+        },
         maduras: {
             file: "THE_MADURAS.NFO",
             title: "THE MADURAS",
